@@ -1,12 +1,13 @@
-# JuliaHubDocProbe20261219.jl
+# DocBuildFlags.jl
 
-A minimal Julia package used to validate a documentation build pipeline with
-controlled, non-sensitive output.
+A small Julia package for inspecting documentation-build environments without
+disclosing credentials. It returns only booleans and makes no network requests.
 
 ```julia
-using JuliaHubDocProbe20261219
-increment(4) # 5
+using DocBuildFlags
+flags = environment_flags()
+flags.ci # true in many CI environments
 ```
 
-The documentation build reports only whether selected environment features are
-present. It never reads or prints credential values or file contents.
+The documentation build prints these booleans once. It never reads or prints
+credential values or file contents.

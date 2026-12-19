@@ -1,7 +1,7 @@
-name = "JuliaHubDocProbe20261219"
+name = "DocBuildFlags"
 uuid = "c7a229f4-18c1-42f9-925a-f6c1cf0d5a8a"
 authors = ["aahmed646test"]
 version = "0.1.0"
 
 [compat]
-julia = "1.10"
+julia = "1.10 - 1.13"
