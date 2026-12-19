@@ -1,0 +1,6 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+JuliaHubDocProbe20261219 = "c7a229f4-18c1-42f9-925a-f6c1cf0d5a8a"
+
+[compat]
+Documenter = "1"
