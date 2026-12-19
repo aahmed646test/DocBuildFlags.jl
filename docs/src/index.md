@@ -1,7 +1,8 @@
-# JuliaHubDocProbe20261219
+# DocBuildFlags
 
-This small package provides `increment` for integer values.
+Use `environment_flags()` to get booleans describing common build-runtime
+integrations without reading their credential contents.
 
 ```@docs
-increment
+environment_flags
 ```
