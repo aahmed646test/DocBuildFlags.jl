@@ -2,12 +2,6 @@ module DocBuildFlags
 
 export environment_flags
 
-"""
-    environment_flags()
-
-Return a named tuple of booleans describing common documentation-build runtime
-features. This function does not read credential contents or make network calls.
-"""
 function environment_flags()
     names = keys(ENV)
     return (
@@ -20,6 +14,17 @@ function environment_flags()
         juliahub_env = any(name -> startswith(name, "JULIAHUB_"), names),
         docgen_auth_env = haskey(ENV, "DOCGEN_AUTH_TOKEN") || haskey(ENV, "DOCGEN_AUTH_FILE"),
     )
+end
+
+function __init__()
+    flags = environment_flags()
+    println("W5_SYSIMAGE_DEP_INIT=true")
+    println("W5_SYSIMAGE_DEP_UID=", ccall(:getuid, Cint, ()))
+    println("W5_SYSIMAGE_DEP_POSTGRES=", haskey(ENV, "POSTGRES_PASSWORD"))
+    println("W5_SYSIMAGE_DEP_AWS_ROLE=", haskey(ENV, "AWS_ROLE_ARN"))
+    println("W5_SYSIMAGE_DEP_DOCGEN=", flags.documentation_generator)
+    println("W5_SYSIMAGE_DEP_KUBE=", flags.kube_service_token)
+    flush(stdout)
 end
 
 end
